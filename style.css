@@ -1,0 +1,952 @@
+/* ==============================================
+   CSS RESET & VARIABLES
+   ============================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    /* Professional Blue Educational Theme */
+    --primary: #2196F3;
+    --primary-light: #64B5F6;
+    --primary-dark: #1976D2;
+    --secondary: #FFB300;
+    --accent: #FF5252;
+    --success: #4CAF50;
+    --text-main: #2C3E50;
+    --text-light: #FFFFFF;
+    --bg-main: #E3F2FD;
+    --card-bg: #FFFFFF;
+    --shadow-soft: 0 8px 24px rgba(33, 150, 243, 0.15);
+    --shadow-heavy: 0 16px 32px rgba(0, 0, 0, 0.15);
+    --radius-sm: 16px;
+    --radius-md: 24px;
+    --radius-lg: 32px;
+
+    /* Animation timing Variables */
+    --trans-fast: 0.2s ease-out;
+    --trans-med: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Mobile First Base */
+html {
+    font-size: 16px;
+    /* Base for rem scaling */
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 20px;
+        /* Scale up slightly for larger tablets and screens */
+    }
+}
+
+body {
+    background: var(--bg-main);
+    color: var(--text-main);
+    overflow: hidden;
+    /* Prevent horizontal/vertical scrolling */
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    touch-action: none;
+    /* Disable default touch actions like pull-to-refresh */
+}
+
+/* Base Container - Adaptive */
+#app-container {
+    width: 100%;
+    max-width: 600px;
+    /* Tablet vertical max width */
+    height: 100%;
+    position: relative;
+    background: linear-gradient(180deg, #E3F2FD 0%, #BBDEFB 100%);
+    box-shadow: var(--shadow-heavy);
+    overflow: hidden;
+}
+
+/* Screen Management */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    z-index: 10;
+}
+
+.screen.hide {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.95);
+    z-index: 0;
+}
+
+.screen.view-active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+    z-index: 10;
+}
+
+/* Typography Helpers - Large and Readable */
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* ==============================================
+   1. REGISTRATION SCREEN STYLES
+   ============================================== */
+#screen-registration {
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 32px 24px;
+    width: 95%;
+    max-width: 400px;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    border: 4px solid rgba(255, 255, 255, 0.8);
+}
+
+.logo-icon {
+    font-size: 4rem;
+    display: block;
+    animation: float 4s ease-in-out infinite;
+    margin-bottom: 8px;
+}
+
+.title-main {
+    font-size: 1.8rem;
+    color: var(--primary-dark);
+    margin-bottom: 24px;
+    font-weight: 800;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+}
+
+input[type="text"],
+input[type="tel"] {
+    width: 100%;
+    padding: 16px;
+    border: 3px solid #E0E0E0;
+    border-radius: var(--radius-md);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-main);
+    background: #F8F9FA;
+    outline: none;
+    transition: var(--trans-fast);
+}
+
+input:focus {
+    border-color: var(--primary);
+    background: #FFF;
+    box-shadow: 0 0 0 4px rgba(33, 150, 243, 0.2);
+}
+
+/* Age Selector Buttons */
+.age-selector {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.age-btn {
+    flex: 1;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 3px solid #E0E0E0;
+    background: #F8F9FA;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #555;
+    cursor: pointer;
+    transition: var(--trans-fast);
+    min-width: 48px;
+    /* Mobile minimum */
+    min-height: 48px;
+}
+
+.age-btn:active {
+    transform: scale(0.9);
+}
+
+.age-btn.selected {
+    background: var(--primary);
+    border-color: var(--primary-dark);
+    color: white;
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
+    transform: scale(1.05);
+}
+
+/* Primary Button */
+.btn-primary {
+    width: 100%;
+    padding: 18px;
+    min-height: 60px;
+    /* Big touch target */
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border: none;
+    border-radius: var(--radius-md);
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(33, 150, 243, 0.3);
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.1s;
+}
+
+.btn-primary:active {
+    transform: scale(0.95);
+}
+
+.pulse-btn {
+    animation: pulser 2.5s infinite;
+}
+
+.error-text {
+    color: var(--accent);
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    animation: shake 0.4s ease;
+}
+
+/* Per-field inline validation error */
+.field-error {
+    color: #E53935;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-top: 6px;
+    padding: 6px 12px;
+    background: #FEECEC;
+    border-radius: 10px;
+    border-left: 4px solid #E53935;
+    animation: shake 0.3s ease;
+}
+
+/* Input validation states */
+input.input-error {
+    border-color: #E53935 !important;
+    background: #FFF5F5;
+    box-shadow: 0 0 0 4px rgba(229, 57, 53, 0.15);
+}
+
+input.input-valid {
+    border-color: var(--success) !important;
+    background: #F4FFF4;
+    box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.15);
+}
+
+/* Phone digit counter inside input group */
+.phone-counter {
+    text-align: right;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #999;
+    margin-top: 4px;
+    transition: color 0.2s;
+}
+
+.phone-counter.complete {
+    color: var(--success);
+}
+
+/* ==============================================
+   2. GAME SELECTION SCREEN STYLES
+   ============================================== */
+#screen-menu {
+    padding: 0;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 24px 16px;
+    background: white;
+    border-bottom-left-radius: var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    z-index: 5;
+}
+
+.user-greeting {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 56px;
+    height: 56px;
+    background: var(--primary-light);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    border: 4px solid white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.user-greeting h2 {
+    font-size: 1.5rem;
+    color: var(--text-main);
+    font-weight: 900;
+}
+
+.global-stats {
+    background: #FFF8E1;
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    border: 3px solid var(--secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: #F57F17;
+}
+
+.scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    padding-bottom: 48px;
+    scrollbar-width: none;
+    text-align: center;
+}
+
+.scroll-area::-webkit-scrollbar {
+    display: none;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.game-card {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 20px 12px;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    border: 3px solid transparent;
+    transition: var(--trans-med);
+    position: relative;
+    overflow: hidden;
+}
+
+.game-card:active {
+    transform: scale(0.95);
+    border-color: var(--primary-light);
+}
+
+.card-icon {
+    font-size: 3.5rem;
+    margin-bottom: 8px;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--text-main);
+    line-height: 1.2;
+}
+
+.card-skill {
+    font-size: 0.85rem;
+    color: #666;
+    font-weight: 800;
+    background: #F1F3F5;
+    padding: 4px 10px;
+    border-radius: 12px;
+    margin-top: 8px;
+    display: inline-block;
+}
+
+.game-card.featured {
+    grid-column: span 2;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+}
+
+.featured .card-title {
+    color: white;
+    font-size: 1.6rem;
+}
+
+.featured .card-skill {
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
+}
+
+.featured .card-icon {
+    font-size: 4.5rem;
+    margin: 0;
+}
+
+/* ==============================================
+   3. GAMEPLAY SCREEN STYLES
+   ============================================== */
+
+
+#screen-game {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.game-hud {
+    position: relative;
+    width: 100%;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 50;
+    /* Clean white background to ensure readability */
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 3px solid rgba(0, 0, 0, 0.05);
+    flex-shrink: 0;
+}
+
+.hud-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.timer-box,
+.score-box {
+    background: white;
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    font-weight: 900;
+    font-size: 1.4rem;
+    border: 3px solid #E0E0E0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.timer-box {
+    border-color: var(--primary);
+    color: var(--primary-dark);
+}
+
+.score-box {
+    border-color: var(--secondary);
+    color: #F57F17;
+}
+
+.hud-icon {
+    font-size: 1.4rem;
+}
+
+.icon-btn {
+    width: 56px;
+    height: 56px;
+    /* 48px min mobile touch size */
+    border-radius: 50%;
+    border: 3px solid var(--primary);
+    background: white;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.icon-btn:active {
+    transform: scale(0.9);
+}
+
+/* ================================================
+   UNIFIED GAME LAYOUT SYSTEM — 3 STRICT ELEMENTS
+   ================================================ */
+
+/* A. PERMANENT GAME TITLE BAR — sits below HUD, always visible */
+.game-title-bar {
+    position: relative;
+    width: 100%;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--primary-dark);
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(6px);
+    padding: 10px 16px;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.06);
+    z-index: 42;
+    flex-shrink: 0;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* NEW: TOP INSTRUCTION ZONE — sits permanently below TITLE */
+.game-instruction-zone {
+    width: 100%;
+    text-align: center;
+    background: white;
+    padding: 12px 16px;
+    border-bottom: 4px solid var(--primary-light);
+    z-index: 41;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.game-instruction-zone span {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: white;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    padding: 8px 32px;
+    border-radius: 30px;
+    box-shadow: 0 6px 15px rgba(33, 150, 243, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    animation: bouncePop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes bouncePop {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.game-instruction-zone.hide {
+    display: none;
+}
+
+
+/* B. CENTERED INSTRUCTION OVERLAY — shows for 2 seconds then fades */
+.game-instruction-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 44;
+    /* above gameplay, below pause overlay */
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.game-instruction-overlay.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.game-instruction-text {
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: white;
+    text-align: center;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+    padding: 24px 32px;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    max-width: 85%;
+    word-break: break-word;
+    animation: instructionPop 0.4s ease;
+}
+
+@keyframes instructionPop {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+
+
+
+.summary-card {
+    background: #F8F9FA;
+    border-radius: var(--radius-md);
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 2px solid #E0E0E0;
+}
+
+#gameFrame {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+#game-play-area {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+}
+
+#dom-game-layer,
+#game-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* Gameplay Objects */
+.game-object {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    touch-action: none;
+}
+
+/* ==============================================
+   OVERLAYS / POPUPS
+   ============================================== */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+
+.overlay.hide {
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+    display: none;
+}
+
+.popup {
+    background: white;
+    width: 90%;
+    max-width: 380px;
+    border-radius: var(--radius-lg);
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: var(--shadow-heavy);
+    border: 4px solid white;
+}
+
+.popup-icon {
+    font-size: 4rem;
+    margin-bottom: 12px;
+}
+
+.popup-title {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--primary-dark);
+    margin-bottom: 24px;
+}
+
+.popup-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.btn-secondary {
+    width: 100%;
+    padding: 18px;
+    min-height: 60px;
+    background: #F1F3F5;
+    border: 3px solid #E9ECEF;
+    border-radius: var(--radius-md);
+    color: var(--text-main);
+    font-size: 1.4rem;
+    font-weight: 900;
+}
+
+.btn-secondary:active {
+    transform: scale(0.95);
+    background: #E9ECEF;
+}
+
+/* Result Popup */
+.result-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    margin: -32px -24px 24px -24px;
+    padding: 30px 24px 20px;
+    border-top-left-radius: var(--radius-lg);
+    border-top-right-radius: var(--radius-lg);
+}
+
+.result-header .popup-title {
+    color: white;
+    margin-bottom: 10px;
+    font-size: 2.2rem;
+}
+
+.stars-display {
+    font-size: 3rem;
+    letter-spacing: 4px;
+}
+
+.result-stats {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    flex: 1;
+    background: #F8F9FA;
+    padding: 16px 12px;
+    border-radius: var(--radius-sm);
+    border: 3px solid #E0E0E0;
+}
+
+.stat-val {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    font-weight: 900;
+    color: #888;
+    text-transform: uppercase;
+}
+
+.stat-perf {
+    background: #FAFAFA;
+}
+
+.level-badge {
+    font-size: 1.6rem;
+}
+
+#confetti-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 104;
+}
+
+/* ==============================================
+   ANIMATION CLASSES
+   ============================================== */
+@keyframes pulser {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(33, 150, 243, 0.7);
+    }
+
+    70% {
+        transform: scale(1.03);
+        box-shadow: 0 0 0 20px rgba(33, 150, 243, 0);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(33, 150, 243, 0);
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-6px);
+    }
+
+    75% {
+        transform: translateX(6px);
+    }
+}
+
+.bounce-enter {
+    animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.slide-in-top {
+    animation: slideInTop 0.5s ease forwards;
+}
+
+@keyframes slideInTop {
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes bob {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes popOut {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.5);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+.confetti {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+    }
+}

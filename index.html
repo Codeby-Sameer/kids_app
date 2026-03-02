@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="description" content="Kidogo Cognitive Learning Game Platform">
+    <title>Kidogo: Play & Learn</title>
+    <!-- Modern child-friendly font -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app-container">
+
+        <!-- ============================================== -->
+        <!-- 1. REGISTRATION SCREEN                         -->
+        <!-- ============================================== -->
+        <div id="screen-registration" class="screen view-active">
+            <div class="card bounce-enter">
+                <div class="logo-box">
+                    <span class="logo-icon">📋</span>
+                    <div class="logo-text">Kidogo</div>
+                </div>
+                <h2 class="title-main">Assessment Setup</h2>
+
+                <form id="reg-form" onsubmit="event.preventDefault();">
+                    <div class="input-group focus-anim">
+                        <label>Child's Name</label>
+                        <input type="text" id="reg-child-name" placeholder="Enter name" required autocomplete="off">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Age (2-6)</label>
+                        <div class="age-selector">
+                            <button type="button" class="age-btn" data-age="2">2</button>
+                            <button type="button" class="age-btn" data-age="3">3</button>
+                            <button type="button" class="age-btn" data-age="4">4</button>
+                            <button type="button" class="age-btn" data-age="5">5</button>
+                            <button type="button" class="age-btn" data-age="6">6</button>
+                        </div>
+                    </div>
+
+                    <div class="input-group focus-anim">
+                        <label>Father/Guardian Name</label>
+                        <input type="text" id="reg-guardian-name" placeholder="Enter guardian name" required
+                            autocomplete="off">
+                    </div>
+
+                    <div class="input-group focus-anim">
+                        <label>Phone Number</label>
+                        <input type="tel" id="reg-phone" placeholder="10-digit phone number" inputmode="numeric"
+                            maxlength="10" pattern="[0-9]{10}" required autocomplete="off">
+                        <div id="phone-error" class="field-error hide">Enter a valid 10-digit number</div>
+                        <div id="phone-counter" class="phone-counter">0 / 10 digits</div>
+                    </div>
+
+                    <div id="reg-error" class="error-text hide">Please fill all fields to continue.</div>
+                    <button type="submit" id="btn-start" class="btn-primary pulse-btn">Let's Go! <span
+                            class="btn-icon">✨</span></button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 2. GAME SELECTION SCREEN                       -->
+        <!-- ============================================== -->
+        <div id="screen-menu" class="screen hide">
+            <div class="top-nav fade-in-down">
+                <div class="user-greeting">
+                    <div class="avatar">👦</div>
+                    <div>
+                        <h2 id="welcome-text">Hi Name!</h2>
+                        <div class="subtitle">Choose your game!</div>
+                    </div>
+                </div>
+                <button id="btn-profile" class="icon-btn" title="My Stats">📊</button>
+            </div>
+
+            <div class="scroll-area">
+                <div class="games-grid" id="games-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+        <div id="screen-game" class="screen hide">
+
+
+            <div class="game-hud slide-in-top">
+                <button id="btn-pause" class="icon-btn lift-hover">⏸️</button>
+
+                <div class="hud-center">
+                    <div class="timer-box">
+                        <span class="hud-icon">⏳</span>
+                        <span id="game-timer">30</span>s
+                    </div>
+                </div>
+
+                <div class="hud-right">
+                    <div class="score-box">
+                        <span class="hud-icon">⭐</span>
+                        <span id="game-score">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="gameFrame">
+
+                <!-- A. PERMANENT TOP TITLE — always visible -->
+                <div id="game-title-bar" class="game-title-bar"></div>
+
+                <!-- NEW: TOP INSTRUCTION ZONE — persistent below title -->
+                <div id="game-instruction-zone" class="game-instruction-zone hide">
+                    <span id="game-instruction-main">Find Dog</span>
+                </div>
+
+                <!-- B. CENTERED INSTRUCTION OVERLAY — introductory, fades after 2s (keeping for splash effect) -->
+                <div id="game-instruction-overlay" class="game-instruction-overlay hide">
+                    <div id="game-instruction-text" class="game-instruction-text"></div>
+                </div>
+
+                <!-- Gameplay layers wrapper -->
+                <div id="game-play-area">
+                    <div id="dom-game-layer"></div>
+                    <canvas id="game-canvas"></canvas>
+                </div>
+
+
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- OVERLAYS                                       -->
+        <!-- ============================================== -->
+
+        <!-- Pause Menu -->
+        <div id="overlay-pause" class="overlay hide">
+            <div class="popup bounce-enter">
+                <div class="popup-icon">⏸️</div>
+                <h2 class="popup-title">Game Paused</h2>
+                <div class="popup-actions">
+                    <button id="btn-resume" class="btn-primary push-anim">▶️ Resume</button>
+                    <button id="btn-quit" class="btn-secondary push-anim">🏠 Game Menu</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Result Menu (Mini Result Panel) -->
+        <div id="overlay-result" class="overlay hide">
+            <div class="popup result-popup bounce-enter">
+                <div class="result-header">
+                    <h2 class="popup-title">Activity Complete!</h2>
+                    <div class="stars-display" id="stars-display">🟢</div>
+                </div>
+
+                <div class="result-stats" style="margin-bottom: 12px;">
+                    <div class="stat-card">
+                        <div class="stat-val" id="res-score">0</div>
+                        <div class="stat-label">Score</div>
+                    </div>
+                    <div class="stat-card stat-perf">
+                        <div class="stat-val level-badge" id="res-level">Good</div>
+                        <div class="stat-label">Performance</div>
+                    </div>
+                </div>
+
+                <div class="popup-actions" style="margin-top: 16px;">
+                    <button id="btn-play-again" class="btn-primary push-anim">🔄 Play Again</button>
+                    <button id="btn-new-game" class="btn-secondary push-anim">🎮 New Game</button>
+                </div>
+            </div>
+
+            <div id="confetti-container"></div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- PROFILE / STATS SCREEN                         -->
+        <!-- ============================================== -->
+        <div id="screen-profile" class="screen hide" style="background: white;">
+            <div class="top-nav fade-in-down" style="background: linear-gradient(135deg, #2196F3, #1976D2);">
+                <button id="btn-back-from-profile" class="icon-btn"
+                    style="background:rgba(255,255,255,0.2); border-color:white; color:white;">←</button>
+                <div style="flex:1; text-align:center;">
+                    <h2 style="color:white; font-size:1.4rem;">📊 My Stats</h2>
+                </div>
+                <div class="avatar">👦</div>
+            </div>
+            <div class="scroll-area">
+                <div class="summary-card">
+                    <h3 style="color:var(--primary-dark); font-size:1.3rem; margin-bottom:4px;" id="profile-name">
+                        Player
+                    </h3>
+                    <div style="display:flex; gap:16px; margin-top:12px;">
+                        <div class="stat-card" style="flex:1; text-align:center;">
+                            <div class="stat-val" id="profile-total-games" style="font-size:2rem;">0</div>
+                            <div class="stat-label">Games Played</div>
+                        </div>
+                        <div class="stat-card" style="flex:1; text-align:center;">
+                            <div class="stat-val" id="profile-avg-score" style="font-size:2rem;">0</div>
+                            <div class="stat-label">Avg Score</div>
+                        </div>
+                    </div>
+                </div>
+                <h3 style="color:var(--primary-dark); font-size:1.2rem; margin:16px 0 8px; text-align:left;">Game
+                    History</h3>
+                <div id="profile-game-list"></div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- FINAL ASSESSMENT SUMMARY SCREEN                -->
+        <!-- ============================================== -->
+        <div id="screen-summary" class="screen hide" style="background: white;">
+            <div class="top-nav fade-in-down" style="background: #E3F2FD;">
+                <div class="user-greeting">
+                    <div class="avatar">👦</div>
+                    <div>
+                        <h2 id="summary-name">Hi Name!</h2>
+                        <div class="subtitle">Assessment Complete</div>
+                    </div>
+                </div>
+                <div class="global-stats" style="background: white;">
+                    <span class="stat-icon">📈</span>
+                </div>
+            </div>
+
+            <div class="scroll-area">
+                <div class="summary-card" style="margin-bottom: 24px; text-align: left;">
+                    <h3 style="color: var(--primary-dark); font-size: 1.6rem; margin-bottom: 16px;">Overall
+                        Performance
+                    </h3>
+                    <div class="stat-row"><span>Engagement Score:</span> <strong id="sum-engagement"
+                            style="color: var(--primary);">0/10</strong></div>
+                    <div class="stat-row"><span>Reaction Ability:</span> <strong id="sum-reaction"
+                            style="color: var(--primary);">Fast</strong></div>
+                    <div class="stat-row"><span>Accuracy Level:</span> <strong id="sum-accuracy"
+                            style="color: var(--primary);">100%</strong></div>
+                    <div class="stat-row"><span>Completion:</span> <strong id="sum-completion"
+                            style="color: var(--primary);">100%</strong></div>
+                </div>
+
+                <h3 style="color: var(--primary-dark); font-size: 1.4rem; margin-bottom: 12px; text-align: left;">
+                    Activity Rubric</h3>
+                <div class="rubric-table-container"
+                    style="overflow-x: auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                    <table class="rubric-table" id="rubric-table"
+                        style="width: 100%; text-align: left; border-collapse: collapse; background: white;">
+                        <thead style="background: var(--primary-light); color: white;">
+                            <tr>
+                                <th style="padding: 12px;">Activity</th>
+                                <th style="padding: 12px;">Skill Assessed</th>
+                                <th style="padding: 12px;">Rating</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rubric-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <button id="btn-restart-assessment" class="btn-primary push-anim" style="margin-top:24px;">Start New
+                    Assessment</button>
+            </div>
+        </div>
+
+        <div id="confetti-container"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
